@@ -97,15 +97,15 @@ function getFallbackIcon(label = '') {
 }
 
 const VARIANT_CLASSES = {
-    uno: 'inline-flex items-center gap-1.5 rounded-full bg-[#080B0F] text-snow border border-white/15 px-3 py-1 font-mono text-[10px] font-bold',
-    dark: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-carbon-2 border border-snow/10 text-slate-200 font-mono text-[11px]',
-    modal: 'inline-flex items-center gap-1.5 rounded-md bg-[#080B0F] text-petronas-bright font-mono text-[11px] font-semibold px-2.5 py-1',
-    light: 'inline-flex items-center gap-1.5 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#1E293B]',
+    uno: 'inline-flex items-center gap-1.5 rounded-full bg-white text-[#004F4D] border border-white/80 px-3 py-1 text-[11px] font-bold',
+    dark: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E8F7F6] border border-[#00A19C]/40 text-[#004F4D] text-[11px] font-bold',
+    modal: 'inline-flex items-center gap-1.5 rounded-md bg-[#00A19C] text-white text-[11px] font-bold px-2.5 py-1',
+    light: 'inline-flex items-center gap-1.5 rounded-md bg-white border border-[#00A19C]/40 px-2.5 py-1 text-[11px] font-bold text-[#004F4D]',
 };
 
 export default function ToolBadge({ label, variant = 'dark', className = '' }) {
     const [failedSrcs, setFailedSrcs] = useState({});
-    const isDark = variant !== 'light';
+    const isDark = variant === 'modal';
     const logos = getLogosForLabel(label, isDark).filter((l) => !failedSrcs[l.src]);
     const FallbackIcon = getFallbackIcon(label);
 

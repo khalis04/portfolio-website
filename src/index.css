@@ -1,25 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   PETRONAS F1 DESIGN TOKENS (Subtle Translucent Layer-Cake)
+   WHITE & PETRONAS GREEN DESIGN TOKENS (Arial / Sans-Serif Only)
    ------------------------------------------------------------------ */
 @theme {
-  --color-carbon: #0A0D10;
-  --color-carbon-2: #121820;
-  --color-carbon-3: #1A222C;
+  --color-carbon: #FFFFFF;
+  --color-carbon-2: #F2FAFA;
+  --color-carbon-3: #E6F6F5;
   --color-petronas: #00A19C;
-  --color-petronas-bright: #00D2BE;
-  --color-petronas-deep: #007A76;
-  --color-silver: #D4D8DF;
-  --color-silver-2: #C4C9D2;
-  --color-ink: #05070A;
-  --color-snow: #FFFFFF;
+  --color-petronas-bright: #00A19C;
+  --color-petronas-deep: #006B68;
+  --color-petronas-dark: #004F4D;
+  --color-silver: #E8F7F6;
+  --color-silver-2: #D4F0EE;
+  --color-ink: #004F4D;
+  --color-snow: #004F4D;
 
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Arial, Helvetica, sans-serif;
 }
 
 @layer base {
@@ -27,18 +26,19 @@
   html,
   body,
   #root {
-    background-color: var(--color-carbon) !important;
-    color: var(--color-snow);
+    background-color: #FFFFFF !important;
+    color: #004F4D;
+    font-family: Arial, Helvetica, sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    font-family: var(--font-sans);
+    font-family: Arial, Helvetica, sans-serif !important;
     background-image:
-      radial-gradient(800px circle at 50% -15%, rgba(0, 161, 156, 0.14), transparent 70%),
-      radial-gradient(600px circle at 90% 90%, rgba(0, 210, 190, 0.06), transparent 70%),
-      radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
+      radial-gradient(800px circle at 50% -15%, rgba(0, 161, 156, 0.12), transparent 70%),
+      radial-gradient(600px circle at 90% 90%, rgba(0, 161, 156, 0.08), transparent 70%),
+      radial-gradient(rgba(0, 161, 156, 0.14) 1px, transparent 1px) !important;
     background-size: 100% 100%, 100% 100%, 24px 24px !important;
     background-attachment: fixed;
   }
@@ -47,43 +47,55 @@
   h2,
   h3,
   h4,
+  button,
+  input,
+  textarea,
   .font-display,
   .display {
-    font-family: var(--font-display) !important;
+    font-family: Arial, Helvetica, sans-serif !important;
     font-style: normal !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  .display {
     font-weight: 700 !important;
-    letter-spacing: -0.025em !important;
+    letter-spacing: -0.02em !important;
   }
 
   code,
   pre,
-  .font-mono {
-    font-family: var(--font-mono);
+  .font-mono,
+  .font-sans {
+    font-family: Arial, Helvetica, sans-serif !important;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-petronas-bright);
+    outline: 2px solid #00A19C;
     outline-offset: 3px;
   }
 }
 
 @layer components {
 
-  /* ---------------- SUBTLE TRANSLUCENT LAYER-CAKE BANDS ---------------- */
+  /* ---------------- LAYER-CAKE BANDS (White & Petronas Green) ---------------- */
   .layer-carbon {
-    @apply w-full bg-carbon/70 border-b border-snow/10;
+    @apply w-full bg-white text-[#004F4D] border-b border-[#00A19C]/20;
   }
 
   .layer-slate {
-    @apply w-full bg-carbon-2/82 backdrop-blur-[2px] border-b border-petronas/25;
+    @apply w-full bg-[#F2FAFA] text-[#004F4D] border-b border-[#00A19C]/25;
   }
 
   .layer-teal {
-    @apply w-full bg-petronas/10 backdrop-blur-[2px] border-y border-petronas/40;
+    @apply w-full bg-[#E8F7F6] text-[#004F4D] border-y border-[#00A19C]/40;
   }
 
   .layer-silver {
-    @apply w-full bg-silver/95 text-ink border-y-2 border-petronas;
+    @apply w-full bg-[#00A19C] text-white border-y-2 border-[#006B68];
   }
 
   .layer-inner {
@@ -92,45 +104,46 @@
 
   /* ---------------- UI COMPONENTS ---------------- */
   .panel {
-    @apply rounded-2xl border border-snow/10 bg-carbon-2/80 backdrop-blur-md;
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+    @apply rounded-2xl border border-[#00A19C]/25 bg-white;
+    box-shadow: 0 18px 40px -20px rgba(0, 107, 104, 0.22);
   }
 
   .card-silver {
-    @apply rounded-xl border border-petronas/70 bg-silver text-ink;
-    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    @apply rounded-xl border border-[#00A19C]/45 bg-[#F2FAFA] text-[#004F4D];
+    box-shadow: 0 10px 26px -14px rgba(0, 107, 104, 0.2);
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
   .card-silver:hover {
     transform: translateY(-3px);
-    border-color: var(--color-petronas-bright);
+    border-color: #00A19C;
   }
 
   .card-dark {
-    @apply rounded-xl border border-snow/10 bg-carbon/85 backdrop-blur-xs text-snow;
+    @apply rounded-xl border border-[#00A19C]/30 bg-white text-[#004F4D];
+    box-shadow: 0 10px 26px -14px rgba(0, 107, 104, 0.16);
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
   .card-dark:hover {
     transform: translateY(-3px);
-    border-color: var(--color-petronas-bright);
+    border-color: #00A19C;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-md bg-carbon px-2.5 py-1 font-mono text-xs font-semibold text-petronas-bright;
+    @apply inline-flex items-center rounded-md bg-[#E8F7F6] border border-[#00A19C]/35 px-2.5 py-1 text-xs font-bold text-[#006B68];
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors border border-petronas bg-silver text-ink hover:bg-petronas;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold transition-colors border border-[#00A19C] bg-[#00A19C] text-white hover:bg-[#006B68] hover:border-[#006B68];
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors border border-petronas-bright/70 bg-carbon/85 text-snow hover:bg-petronas-bright hover:text-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold transition-colors border border-[#00A19C] bg-white text-[#006B68] hover:bg-[#00A19C] hover:text-white;
   }
 
   .section-label {
-    @apply flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-widest text-petronas-bright;
+    @apply flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#00A19C];
   }
 
   .section-label::before {
@@ -138,23 +151,33 @@
     width: 8px;
     height: 8px;
     border-radius: 9999px;
-    background: var(--color-petronas-bright);
+    background: #00A19C;
   }
 
   .display {
-    @apply font-sans font-bold not-italic text-snow;
+    @apply font-bold not-italic text-[#004F4D];
     line-height: 1.15;
   }
 
   .kerb {
     height: 4px;
     border-radius: 9999px;
-    background: linear-gradient(90deg, var(--color-petronas), var(--color-petronas-bright), transparent);
+    background: linear-gradient(90deg, #00A19C, #006B68, transparent);
   }
 
   .timing-cell {
-    @apply flex flex-col gap-1 border-l-2 border-petronas px-5 py-2;
+    @apply flex flex-col gap-1 border-l-2 border-[#00A19C] px-5 py-2;
   }
+}
+
+/* ---------------- SCROLLBAR HELPER ---------------- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* ---------------- MEDIA & UI ANIMATIONS ---------------- */
@@ -231,7 +254,7 @@
   0%,
   100% {
     opacity: 1;
-    filter: drop-shadow(0 0 4px #EF4444);
+    filter: drop-shadow(0 0 4px #00A19C);
   }
 
   50% {
@@ -248,7 +271,7 @@
   animation: ersBlink 1.1s ease-in-out infinite;
 }
 
-/* ---------------- 3D MULTIMEDIA STAGE UTILITIES ---------------- */
+/* ---------------- 3D MULTIMEDIA & HOLOGRAM UTILITIES ---------------- */
 .preserve-3d {
   transform-style: preserve-3d;
 }
@@ -268,11 +291,6 @@
 .animate-eq {
   transform-origin: bottom;
   animation: eqBounce 0.75s ease-in-out infinite;
-}
-
-/* ---------------- 4D HOLOGRAM MAP UTILITIES ---------------- */
-.preserve-3d {
-  transform-style: preserve-3d;
 }
 
 @keyframes holoScan {
@@ -314,13 +332,13 @@
 
 /* ---------------- STICKERS & MULTIMEDIA MOTION ---------------- */
 .die-cut-sticker {
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 8px 16px rgba(0, 107, 104, 0.22));
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
 }
 
 .die-cut-sticker:hover {
   transform: translateY(-5px) scale(1.06) rotate(0deg) !important;
-  filter: drop-shadow(0 14px 22px rgba(0, 210, 190, 0.25));
+  filter: drop-shadow(0 14px 22px rgba(0, 161, 156, 0.32));
 }
 
 .die-cut-sticker:active {
@@ -380,20 +398,21 @@
   animation: wavePulse 0.65s ease-in-out infinite;
 }
 
-\/* ---------------- EDITORIAL CHAPTER BANNER & STICKERS ---------------- */ .font-serif-editorial {
-  font-family: 'Instrument Serif', Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 400 !important;
+/* ---------------- EDITORIAL CHAPTER BANNER & STICKERS ---------------- */
+.font-serif-editorial {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
 }
 
 .sticker-pop {
-  filter: drop-shadow(0 10px 16px rgba(5, 7, 10, 0.28));
+  filter: drop-shadow(0 10px 16px rgba(0, 107, 104, 0.2));
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
 }
 
 .sticker-pop:hover {
   transform: translateY(-6px) scale(1.08) rotate(0deg) !important;
-  filter: drop-shadow(0 16px 24px rgba(5, 7, 10, 0.38));
+  filter: drop-shadow(0 16px 24px rgba(0, 161, 156, 0.32));
 }
 
 .sticker-pop:active {
@@ -416,18 +435,18 @@
 
 /* ---------------- ANIME / MANGA HOME UTILITIES ---------------- */
 .anime-halftone {
-  background-image: radial-gradient(rgba(8, 11, 15, 0.16) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(0, 161, 156, 0.16) 1.25px, transparent 1.25px);
   background-size: 10px 10px;
 }
 
 .anime-halftone-teal {
-  background-image: radial-gradient(rgba(0, 210, 190, 0.18) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(0, 161, 156, 0.2) 1.25px, transparent 1.25px);
   background-size: 12px 12px;
 }
 
 .anime-speedlines {
   background: repeating-conic-gradient(from 0deg at 50% 50%,
-      rgba(0, 210, 190, 0.12) 0deg 2deg,
+      rgba(0, 161, 156, 0.1) 0deg 2deg,
       transparent 2deg 11deg);
 }
 
@@ -457,15 +476,15 @@
 /* ---------------- STUDIO SCRAPBOOK HOME UTILITIES ---------------- */
 .drafting-grid-light {
   background-image:
-    linear-gradient(to right, rgba(8, 11, 15, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 11, 15, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 161, 156, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 161, 156, 0.08) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
 .drafting-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(0, 210, 190, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 210, 190, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 161, 156, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 161, 156, 0.1) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -537,4 +556,43 @@
   .animate-modal-in {
     animation: none;
   }
+}
+
+/* ---------------- BANNER HIGHLIGHTS & DARK BOX CONTRAST FIX ---------------- */
+
+/* 1. Turn the highlight word in every ChapterBanner into crisp white */
+.font-serif-editorial.text-snow {
+  color: #FFFFFF !important;
+}
+
+/* 2. Make all text & icons inside black / dark cards, pills, and boxes bright white */
+:is(.bg-black,
+  [class*="05070A"],
+  [class*="080B0F"],
+  [class*="0A0D10"],
+  [class*="0D1117"],
+  [class*="121820"],
+  [class*="161B22"]) {
+  color: #FFFFFF !important;
+}
+
+:is(.bg-black,
+  [class*="05070A"],
+  [class*="080B0F"],
+  [class*="0A0D10"],
+  [class*="0D1117"],
+  [class*="121820"],
+  [class*="161B22"]) :is(p, span, a, h1, h2, h3, h4, li, button, svg, .text-snow, .text-slate-200, .text-slate-300, .text-slate-400) {
+  color: #FFFFFF !important;
+}
+
+/* 3. Keep Petronas accent text inside black boxes bright & readable */
+:is(.bg-black,
+  [class*="05070A"],
+  [class*="080B0F"],
+  [class*="0A0D10"],
+  [class*="0D1117"],
+  [class*="121820"],
+  [class*="161B22"]) .text-petronas-bright {
+  color: #5EEAD4 !important;
 }

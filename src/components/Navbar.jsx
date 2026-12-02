@@ -94,45 +94,39 @@ export default function Navbar() {
     };
 
     const linkClass = ({ isActive }) =>
-        `relative px-3.5 py-1.5 rounded-lg font-sans text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petronas-bright ${isActive
-            ? 'bg-petronas/15 text-petronas-bright font-semibold border border-petronas/40'
-            : 'text-snow/80 hover:text-snow hover:bg-snow/5'
+        `relative px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A19C] ${isActive
+            ? 'bg-[#00A19C] text-white'
+            : 'text-[#004F4D] hover:text-[#00A19C] hover:bg-[#E8F7F6]'
         }`;
 
     return (
         <>
             <div
-                className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 ${scrolled ? 'shadow-[0_12px_32px_-12px_rgba(0,0,0,0.85)]' : ''
+                className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_28px_-12px_rgba(0,107,104,0.28)]' : ''
                     }`}
             >
-                {/* Scroll Progress Bar (Feedback) */}
-                <div
-                    aria-hidden="true"
-                    className="h-[2px] w-full bg-carbon"
-                >
+                {/* Scroll Progress Bar */}
+                <div aria-hidden="true" className="h-[3px] w-full bg-[#E8F7F6]">
                     <div
-                        className="h-full bg-petronas-bright transition-[width] duration-150 ease-out"
+                        className="h-full bg-[#00A19C] transition-[width] duration-150 ease-out"
                         style={{ width: `${scrollProgress}%` }}
                     />
                 </div>
 
-                <header
-                    className={`backdrop-blur-xl border-b border-snow/10 transition-colors duration-300 ${scrolled ? 'bg-carbon/90' : 'bg-carbon/70'
-                        }`}
-                >
+                <header className="bg-white/95 backdrop-blur-xl border-b border-[#00A19C]/25">
                     <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
                         {/* Brand Header */}
                         <NavLink
                             to="/"
-                            className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petronas-bright rounded-lg"
+                            className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A19C]"
                             aria-label="Khalis Fikri, home"
                         >
-                            <span className="grid place-items-center h-9 w-9 bg-petronas/90 text-ink font-sans font-extrabold text-sm rounded-lg shadow-xs">
+                            <span className="grid place-items-center h-9 w-9 bg-[#00A19C] text-white font-bold text-sm rounded-lg">
                                 KF
                             </span>
-                            <span className="font-sans font-bold text-snow text-base tracking-tight leading-tight">
+                            <span className="font-bold text-[#004F4D] text-base leading-tight">
                                 Khalis Fikri
-                                <span className="hidden sm:block font-mono text-[11px] font-medium text-petronas-bright mt-0.5">
+                                <span className="hidden sm:block text-[11px] font-bold text-[#00A19C] mt-0.5">
                                     FTMK • UTeM
                                 </span>
                             </span>
@@ -160,7 +154,7 @@ export default function Navbar() {
                             href={CV_URL}
                             download={CV_DOWNLOAD_NAME}
                             onClick={handleCvClick}
-                            className="hidden lg:inline-flex items-center gap-1.5 font-sans text-xs font-semibold px-4 py-2 bg-silver/90 text-ink rounded-lg border border-petronas hover:bg-petronas transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petronas-bright"
+                            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 bg-[#00A19C] text-white rounded-lg border border-[#00A19C] hover:bg-[#007A76] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A19C]"
                         >
                             <span>{checkingCv ? 'Preparing...' : 'Download CV'}</span>
                             <ArrowUpRight size={14} />
@@ -170,7 +164,7 @@ export default function Navbar() {
                         <button
                             type="button"
                             onClick={() => setIsOpen((v) => !v)}
-                            className="lg:hidden p-2 text-snow hover:text-petronas-bright cursor-pointer"
+                            className="lg:hidden p-2 text-[#004F4D] hover:text-[#00A19C] cursor-pointer"
                             aria-label={isOpen ? 'Close menu' : 'Open menu'}
                             aria-expanded={isOpen}
                             aria-controls="mobile-nav"
@@ -179,18 +173,12 @@ export default function Navbar() {
                         </button>
                     </div>
 
-                    {/* Subtle 1px Petronas gradient hairline */}
-                    <div
-                        className="h-[1px] w-full bg-gradient-to-r from-transparent via-petronas/60 to-transparent"
-                        aria-hidden="true"
-                    />
-
                     {/* Mobile drawer */}
                     {isOpen && (
                         <nav
                             id="mobile-nav"
                             aria-label="Main navigation"
-                            className="lg:hidden border-b border-petronas/40 bg-carbon/95 backdrop-blur-xl px-6 py-4 space-y-1"
+                            className="lg:hidden border-t border-[#00A19C]/20 bg-white px-6 py-4 space-y-1"
                         >
                             {navItems.map((item) => (
                                 <NavLink
@@ -198,9 +186,9 @@ export default function Navbar() {
                                     to={item.path}
                                     end={item.path === '/'}
                                     className={({ isActive }) =>
-                                        `block px-3 py-2.5 rounded-lg font-sans text-sm font-medium ${isActive
-                                            ? 'bg-petronas/20 text-petronas-bright font-semibold border border-petronas/40'
-                                            : 'text-snow/85 hover:text-petronas-bright'
+                                        `block px-3 py-2.5 rounded-lg text-sm font-bold ${isActive
+                                            ? 'bg-[#00A19C] text-white'
+                                            : 'text-[#004F4D] hover:bg-[#E8F7F6] hover:text-[#00A19C]'
                                         }`
                                     }
                                 >
@@ -211,7 +199,7 @@ export default function Navbar() {
                                 href={CV_URL}
                                 download={CV_DOWNLOAD_NAME}
                                 onClick={handleCvClick}
-                                className="btn-primary w-full mt-3 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                                className="btn-primary w-full mt-3 cursor-pointer"
                             >
                                 <span>{checkingCv ? 'Preparing...' : 'Download CV'}</span>
                                 <ArrowUpRight size={14} />
@@ -224,31 +212,29 @@ export default function Navbar() {
                 <Breadcrumb />
             </div>
 
-            {/* Automatic Spacer so Fixed Header + Breadcrumb Never Overlap Page Content */}
+            {/* Automatic Spacer */}
             <div className="h-[103px]" aria-hidden="true" />
 
-            {/* ================================================================
-          BUILT-IN CV MODAL (FALLBACK WHEN /public/resume.pdf IS NOT ADDED YET)
-      ================================================================ */}
+            {/* BUILT-IN CV MODAL */}
             {showCvModal && (
                 <div
-                    className="fixed inset-0 z-50 bg-carbon/85 backdrop-blur-md flex items-center justify-center p-4"
+                    className="fixed inset-0 z-50 bg-[#004F4D]/60 backdrop-blur-sm flex items-center justify-center p-4"
                     onClick={() => setShowCvModal(false)}
                 >
                     <div
-                        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FAFBFD] text-[#080B0F] border-2 border-[#080B0F] shadow-2xl"
+                        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white text-[#004F4D] border-2 border-[#00A19C] shadow-2xl"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="sticky top-0 z-10 bg-[#080B0F] text-snow px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-snow/15">
-                            <div className="font-mono text-xs text-petronas-bright font-bold">
-                                CURRICULUM VITAE • MUHAMMAD KHALIS FIKRI
+                        <div className="sticky top-0 z-10 bg-[#00A19C] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div className="text-xs font-bold tracking-wider uppercase">
+                                Curriculum Vitae • Muhammad Khalis Fikri
                             </div>
 
                             <div className="flex items-center gap-2">
                                 <button
                                     type="button"
                                     onClick={() => window.print()}
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-petronas text-[#080B0F] px-3.5 py-1.5 font-sans text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 rounded-lg bg-white text-[#006B68] px-3.5 py-1.5 text-xs font-bold hover:bg-[#E8F7F6] transition-colors cursor-pointer"
                                 >
                                     <Printer size={13} />
                                     <span>Print / Save PDF</span>
@@ -258,7 +244,7 @@ export default function Navbar() {
                                     type="button"
                                     onClick={() => setShowCvModal(false)}
                                     aria-label="Close CV preview"
-                                    className="p-1.5 rounded-lg bg-snow/10 text-snow hover:bg-snow/20 transition-colors cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer"
                                 >
                                     <X size={16} />
                                 </button>
@@ -266,23 +252,23 @@ export default function Navbar() {
                         </div>
 
                         <div className="p-6 sm:p-9 space-y-6">
-                            <div className="pb-5 border-b-2 border-[#080B0F] space-y-2">
-                                <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#080B0F]">
+                            <div className="pb-5 border-b-2 border-[#00A19C] space-y-2">
+                                <h2 className="text-2xl sm:text-3xl font-bold text-[#004F4D]">
                                     MUHAMMAD KHALIS FIKRI BIN MUHAMMAD FAUZI
                                 </h2>
-                                <p className="font-mono text-xs font-bold text-[#007A76]">
+                                <p className="text-xs font-bold text-[#00A19C]">
                                     Software Development Student (FTMK, UTeM) • Web &amp; Mobile Developer • UI/UX &amp; Graphic Designer
                                 </p>
-                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#334155] pt-1">
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#006B68] pt-1">
                                     <span className="inline-flex items-center gap-1">
-                                        <MapPin size={12} className="text-[#007A76]" />
+                                        <MapPin size={12} className="text-[#00A19C]" />
                                         Melaka &amp; Perak, Malaysia
                                     </span>
                                     <a
                                         href="mailto:khalisfikri04@gmail.com"
                                         className="inline-flex items-center gap-1 hover:underline"
                                     >
-                                        <Mail size={12} className="text-[#007A76]" />
+                                        <Mail size={12} className="text-[#00A19C]" />
                                         khalisfikri04@gmail.com
                                     </a>
                                     <a
@@ -305,40 +291,40 @@ export default function Navbar() {
                             </div>
 
                             <div className="space-y-1.5">
-                                <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#007A76]">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[#00A19C]">
                                     Professional Summary
                                 </h3>
-                                <p className="text-sm text-[#1E293B] leading-relaxed">
+                                <p className="text-sm text-[#004F4D] leading-relaxed">
                                     Bachelor of Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM) experienced in full-stack web platforms, desktop software, and Android applications backed by IEEE SRS, UML modeling, and MySQL databases. Combines software engineering with HCI usability and graphic design leadership for university sports clubs.
                                 </p>
                             </div>
 
                             <div className="space-y-2.5">
-                                <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#007A76]">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[#00A19C]">
                                     Education
                                 </h3>
                                 <div className="space-y-2 text-sm">
                                     <div>
-                                        <div className="font-bold text-[#080B0F]">
+                                        <div className="font-bold text-[#004F4D]">
                                             Universiti Teknikal Malaysia Melaka (UTeM) — Melaka
                                         </div>
-                                        <div className="text-xs text-[#475569]">
+                                        <div className="text-xs text-[#007A76]">
                                             Bachelor of Computer Science (Software Development) with Honours • FTMK
                                         </div>
                                     </div>
                                     <div>
-                                        <div className="font-bold text-[#080B0F]">
+                                        <div className="font-bold text-[#004F4D]">
                                             Perak Matriculation College (KMPK) — Perak
                                         </div>
-                                        <div className="text-xs text-[#475569]">
+                                        <div className="text-xs text-[#007A76]">
                                             Matriculation Programme
                                         </div>
                                     </div>
                                     <div>
-                                        <div className="font-bold text-[#080B0F]">
+                                        <div className="font-bold text-[#004F4D]">
                                             Madrasah Al-Hikmah (MADAH) — Perak
                                         </div>
-                                        <div className="text-xs text-[#475569]">
+                                        <div className="text-xs text-[#007A76]">
                                             Secondary Education
                                         </div>
                                     </div>
@@ -346,10 +332,10 @@ export default function Navbar() {
                             </div>
 
                             <div className="space-y-2.5">
-                                <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#007A76]">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[#00A19C]">
                                     Selected Software &amp; Design Projects
                                 </h3>
-                                <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B] list-disc pl-5">
+                                <ul className="space-y-2 text-xs sm:text-sm text-[#004F4D] list-disc pl-5">
                                     <li>
                                         <strong>ACADEMIU (Workshop 2, 2026):</strong> Gamified study &amp; drill web platform with rank tiers, streak multipliers, season folders, and relational MySQL ERD.
                                     </li>
@@ -369,7 +355,7 @@ export default function Navbar() {
                             </div>
 
                             <div className="space-y-2">
-                                <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#007A76]">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[#00A19C]">
                                     Technical &amp; Creative Stack
                                 </h3>
                                 <div className="flex flex-wrap gap-1.5">
@@ -389,7 +375,7 @@ export default function Navbar() {
                                     ].map((skill) => (
                                         <span
                                             key={skill}
-                                            className="rounded-md bg-[#080B0F] text-snow font-mono text-[11px] font-semibold px-2.5 py-1"
+                                            className="rounded-md bg-[#E8F7F6] border border-[#00A19C]/40 text-[#004F4D] text-[11px] font-bold px-2.5 py-1"
                                         >
                                             {skill}
                                         </span>
@@ -397,15 +383,13 @@ export default function Navbar() {
                                 </div>
                             </div>
 
-                            <div className="rounded-xl bg-[#EEF3F5] border border-[#CBD5E1] p-3.5 flex items-center justify-between gap-3 text-xs text-[#334155]">
+                            <div className="rounded-xl bg-[#F2FAFA] border border-[#00A19C]/30 p-3.5 flex items-center justify-between gap-3 text-xs text-[#006B68]">
                                 <span>
                                     Tip: Place your exported PDF at{' '}
-                                    <code className="font-mono font-bold text-[#080B0F]">
-                                        public/resume.pdf
-                                    </code>{' '}
+                                    <strong className="text-[#004F4D]">public/resume.pdf</strong>{' '}
                                     to trigger an instant file download on click.
                                 </span>
-                                <Download size={15} className="text-[#007A76] shrink-0" />
+                                <Download size={15} className="text-[#00A19C] shrink-0" />
                             </div>
                         </div>
                     </div>
