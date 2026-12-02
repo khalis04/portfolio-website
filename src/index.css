@@ -566,33 +566,36 @@
 }
 
 /* 2. Make all text & icons inside black / dark cards, pills, and boxes bright white */
-:is(.bg-black,
-  [class*="05070A"],
-  [class*="080B0F"],
-  [class*="0A0D10"],
-  [class*="0D1117"],
-  [class*="121820"],
-  [class*="161B22"]) {
+:is([class*="bg-[#05"],
+  [class*="bg-[#08"],
+  [class*="bg-[#0A"],
+  [class*="bg-[#0D"],
+  [class*="bg-[#10"],
+  [class*="bg-[#12"],
+  [class*="bg-[#16"],
+  .bg-black) {
   color: #FFFFFF !important;
 }
 
-:is(.bg-black,
-  [class*="05070A"],
-  [class*="080B0F"],
-  [class*="0A0D10"],
-  [class*="0D1117"],
-  [class*="121820"],
-  [class*="161B22"]) :is(p, span, a, h1, h2, h3, h4, li, button, svg, .text-snow, .text-slate-200, .text-slate-300, .text-slate-400) {
+:is([class*="bg-[#05"],
+  [class*="bg-[#08"],
+  [class*="bg-[#0A"],
+  [class*="bg-[#0D"],
+  [class*="bg-[#10"],
+  [class*="bg-[#12"],
+  [class*="bg-[#16"],
+  .bg-black) :is(p, span, a, h1, h2, h3, h4, li, button, svg, .text-snow, .text-slate-200, .text-slate-300, .text-slate-400) {
   color: #FFFFFF !important;
 }
 
 /* 3. Keep Petronas accent text inside black boxes bright & readable */
-:is(.bg-black,
-  [class*="05070A"],
-  [class*="080B0F"],
-  [class*="0A0D10"],
-  [class*="0D1117"],
-  [class*="121820"],
-  [class*="161B22"]) .text-petronas-bright {
+:is([class*="bg-[#05"],
+  [class*="bg-[#08"],
+  [class*="bg-[#0A"],
+  [class*="bg-[#0D"],
+  [class*="bg-[#10"],
+  [class*="bg-[#12"],
+  [class*="bg-[#16"],
+  .bg-black) .text-petronas-bright {
   color: #5EEAD4 !important;
 }
